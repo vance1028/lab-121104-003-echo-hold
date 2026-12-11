@@ -1,7 +1,7 @@
 `timescale 1ns/1ps
 module bench;
     reg clk=0;
-    always #5 clk=~clk;
+    always #25 clk=~clk;
     reg [31:0] row;
     reg [1023:0] vectors,wave;
     wire [7:0] flags;
