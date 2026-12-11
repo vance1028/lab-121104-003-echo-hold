@@ -1,0 +1,14 @@
+case,subject,reference,open_cycle,close_cycle,physical_resource
+routine,N1,A,3,7,H0
+boundary,E1,AorB,1,1,source
+boundary,E2,B,11,11,source
+boundary,O8,A,3,7,H0
+boundary,O8,B,3,7,H0
+boundary,O8,A,13,17,H0
+boundary,O8,B,13,17,H0
+boundary,P9,A,3,8,H0+H1
+boundary,P9,B,3,8,H0+H1
+boundary,P9,A,13,18,H0+H1
+boundary,P9,B,13,18,H0+H1
+boundary,Z8,B,8,11,H1
+boundary,Z8-retry,B,9,11,H1

@@ -1,0 +1,7 @@
+excitation,obligation,option,start,end,resources,result_owner
+E1,old,O8,3,7,H0,inspector
+E1,paired,P9,3,8,H0+H1,ranger
+E2,old,O8,13,17,H0,inspector
+E2,paired,P9,13,18,H0+H1,ranger
+blank,reference,Z8,8,10,H1,gauge
+blank,reference,Z8-retry,9,11,H1,gauge

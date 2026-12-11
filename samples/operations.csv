@@ -1,0 +1,13 @@
+case,cycle,kind,id,reference,target
+boundary,1,old-hold,O8,AorB,one-peak
+boundary,2,reserve,P9,AorB,paired
+boundary,3,request,S3,AorB,surface
+boundary,5,stop-delivery,R4,AorB,one-peak
+boundary,7,attempt-release,R4,AorB,one-peak
+boundary,8,confirm-clamp,C7,B,excitation-1
+boundary,8,request,Z8,B,empty-reference
+boundary,9,request,Z8-retry,B,empty-reference
+boundary,11,excite,E2,B,paired
+boundary,12,attempt-hold,P9,B,paired
+boundary,17,attempt-release,P9,B,paired
+boundary,19,query,O8,B,original-peak

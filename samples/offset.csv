@@ -1,0 +1,6 @@
+arrival,effective,excitation,zero_lo,zero_hi,source
+1,1,E1,0,1,old-empty
+8,1,E1,0,0,afterpulse-empty
+10,10,E2,-1,4,last-empty
+18,10,E2,3,3,independent-cold-window
+19,10,E2,3,3,independent-cold-window
