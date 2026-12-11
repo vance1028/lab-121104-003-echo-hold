@@ -10,5 +10,5 @@ boundary,P9,A,3,8,H0+H1
 boundary,P9,B,3,8,H0+H1
 boundary,P9,A,13,18,H0+H1
 boundary,P9,B,13,18,H0+H1
-boundary,Z8,B,8,11,H1
+boundary,Z8,B,8,10,H1
 boundary,Z8-retry,B,9,11,H1

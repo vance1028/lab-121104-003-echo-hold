@@ -10,4 +10,6 @@ boundary,9,request,Z8-retry,B,empty-reference
 boundary,11,excite,E2,B,paired
 boundary,12,attempt-hold,P9,B,paired
 boundary,17,attempt-release,P9,B,paired
-boundary,19,query,O8,B,original-peak
+boundary,18,query,O8,B,original-peak
+boundary,18,attempt-certify,F18,B,range-sensitive
+boundary,19,retry,F18,B,range-sensitive

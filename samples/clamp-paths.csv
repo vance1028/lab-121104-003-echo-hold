@@ -1,7 +1,7 @@
 excitation,clamp,part,delay_lo,delay_hi,width_lo,width_hi,peak_lower,peak_upper
-E1,A,surface,2,2,3,3,21,23
+E1,A,surface,2,2,3,3,10,12
 E1,A,wall-east,3,3,4,4,10,12
-E1,B,surface,2,2,3,3,21,23
-E1,B,wall-west,3,3,4,4,10,12
+E1,B,surface,2,2,5,5,10,12
+E1,B,wall-west,3,3,2,2,10,12
 E2,B,surface,2,2,3,3,28,30
 E2,B,wall-west,3,3,4,4,10,12

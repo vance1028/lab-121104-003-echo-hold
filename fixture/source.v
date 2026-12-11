@@ -16,8 +16,10 @@ module bench_source(
     wire far_up=elapsed>=far_delay && elapsed<far_delay+far_width;
     wire [8:0] combined={1'b0,(near_up ? near_amp : 8'b0)}+{1'b0,(far_up ? far_amp : 8'b0)};
     wire signed [8:0] observed=$signed(combined)+zero;
-    assign flags={peak_occupied,drive[4:0],combined!=0};
-    assign reading=drive[6] ? {7'b0,(drive[1] ? hold1 : hold0)} : {{7{observed[8]}},observed};
+    wire signed [8:0] adc=observed>35 ? 35 : observed;
+    wire blank_accepted=drive[6] && drive[5] && !peak_occupied[1] && !drive[2];
+    assign flags={peak_occupied,blank_accepted,drive[3:1],observed>35,drive[0]};
+    assign reading=drive[6] && !drive[5] ? {7'b0,(drive[1] ? hold1 : hold0)} : {{7{adc[8]}},adc};
     always @(posedge clk) begin
         if(reset) begin
             elapsed<=31; near_delay<=0; far_delay<=0;
@@ -28,9 +30,9 @@ module bench_source(
             near_width<=data[10:8]; far_width<=data[13:11];
             near_amp<={2'b0,data[19:14]}; far_amp<={4'b0,data[23:20]};
         end else begin
-            if(drive[1] && !drive[6]) zero<={{5{data[3]}},data[3:0]};
+            if(drive[1] && (!drive[6] || drive[5])) zero<={{5{data[3]}},data[3:0]};
             if(elapsed!=31) elapsed<=elapsed+1'b1;
-            if(drive[5] && !drive[2]) peak_occupied<=0;
+            if(drive[5] && !drive[6] && !drive[2]) peak_occupied<=0;
             else if(combined!=0) begin
                 peak_occupied<=peak_occupied | drive[4:3];
                 if(drive[3] && (!peak_occupied[0] || combined>hold0)) hold0<=combined;
